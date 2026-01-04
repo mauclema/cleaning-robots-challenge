@@ -25,8 +25,8 @@ public class NavigatorFacingEast implements Navigator{
     }
 
     @Override
-    public String formattedLocation() {
-        return String.format("%s %s", this.coordinates.toString(), "E");
+    public Pose pose() {
+        return new Pose(this.coordinates, Heading.EAST);
     }
 
     @Override

@@ -1,9 +1,9 @@
 package com.volkswagen.digital.hub.domain;
 
-public class NavigatorFacingWestern implements Navigator {
+public class NavigatorFacingWest implements Navigator {
     private final Coordinates coordinates;
 
-    public NavigatorFacingWestern(Coordinates coordinates) {
+    public NavigatorFacingWest(Coordinates coordinates) {
         this.coordinates = coordinates;
     }
 
@@ -20,12 +20,12 @@ public class NavigatorFacingWestern implements Navigator {
 
     @Override
     public Navigator moveForward() {
-        return new NavigatorFacingWestern(this.coordinates.decreaseX());
+        return new NavigatorFacingWest(this.coordinates.decreaseX());
     }
 
     @Override
-    public String formattedLocation() {
-        return String.format("%s %s", this.coordinates.toString(), "W");
+    public Pose pose() {
+        return new Pose(this.coordinates, Heading.WEST);
     }
 
     @Override

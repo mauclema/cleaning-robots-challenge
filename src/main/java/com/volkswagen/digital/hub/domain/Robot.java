@@ -7,13 +7,12 @@ public class Robot {
         this.navigator = navigator;
     }
 
-    public String runInstruction(char instructionCode){
-        Instruction instruction = Instruction.fromCode(instructionCode);
+    public void runInstruction(Instruction instruction, WorkSpace workSpace){
         Navigator nextNavigator = calculateMove(instruction);
+        workSpace.validateMove(nextNavigator.currentPosition());
         this.navigator = nextNavigator;
-
-        return this.navigator.formattedLocation();
     }
+
     private Navigator calculateMove(Instruction instruction) {
         return switch (instruction) {
             case LEFT -> this.navigator.spinLeft();
@@ -22,8 +21,8 @@ public class Robot {
         };
     }
 
-    public String getFormattedPosition(){
-        return this.navigator.formattedLocation();
+    public Pose pose(){
+        return this.navigator.pose();
     }
 
 }

@@ -9,7 +9,7 @@ public class NavigatorFacingNorth implements Navigator {
 
     @Override
     public Navigator spinLeft() {
-        return new NavigatorFacingWestern(this.coordinates);
+        return new NavigatorFacingWest(this.coordinates);
     }
 
     @Override
@@ -23,8 +23,8 @@ public class NavigatorFacingNorth implements Navigator {
     }
 
     @Override
-    public String formattedLocation() {
-        return String.format("%s %s", this.coordinates.toString(), "N");
+    public Pose pose() {
+        return new Pose(this.coordinates, Heading.NORTH);
     }
 
     @Override
