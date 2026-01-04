@@ -1,4 +1,4 @@
-package com.volkswagen.digital.hub.domain;
+package com.volkswagen.digital.hub.domain.valueObject;
 
 public record Coordinates(
         int x,

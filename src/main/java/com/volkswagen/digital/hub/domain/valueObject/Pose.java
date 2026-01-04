@@ -1,4 +1,6 @@
-package com.volkswagen.digital.hub.domain;
+package com.volkswagen.digital.hub.domain.valueObject;
+
+import com.volkswagen.digital.hub.domain.Heading;
 
 public record Pose(
         Coordinates coordinates,

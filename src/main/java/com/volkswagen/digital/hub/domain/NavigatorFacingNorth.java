@@ -1,5 +1,8 @@
 package com.volkswagen.digital.hub.domain;
 
+import com.volkswagen.digital.hub.domain.valueObject.Coordinates;
+import com.volkswagen.digital.hub.domain.valueObject.Pose;
+
 public class NavigatorFacingNorth implements Navigator {
    private final Coordinates coordinates;
 

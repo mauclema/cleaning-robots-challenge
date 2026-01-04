@@ -1,5 +1,7 @@
 package com.volkswagen.digital.hub.domain;
 
+import com.volkswagen.digital.hub.domain.valueObject.Coordinates;
+
 import java.util.HashSet;
 import java.util.Set;
 
