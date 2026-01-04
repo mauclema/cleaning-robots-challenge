@@ -6,7 +6,8 @@ public record Pose(
         Coordinates coordinates,
         Heading heading
 ) {
-    public String formattedPose(){
+    @Override
+    public String toString(){
         return String.format("%s %s", this.coordinates.toString(), heading.getCode());
     }
 }

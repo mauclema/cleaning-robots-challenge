@@ -1,8 +1,6 @@
 package com.volkswagen.digital.hub.application.services;
 
-import com.volkswagen.digital.hub.domain.DeployedRobotInstructions;
-import com.volkswagen.digital.hub.domain.Factory;
-import com.volkswagen.digital.hub.domain.WorkSpace;
+import com.volkswagen.digital.hub.domain.*;
 import com.volkswagen.digital.hub.domain.ports.in.CleanUpUseCase;
 import com.volkswagen.digital.hub.domain.valueObject.Pose;
 
