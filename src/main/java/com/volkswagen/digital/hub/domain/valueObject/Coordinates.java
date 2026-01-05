@@ -1,12 +1,14 @@
 package com.volkswagen.digital.hub.domain.valueObject;
 
+import com.volkswagen.digital.hub.domain.exception.InvalidCoordinatesException;
+
 public record Coordinates(
         int x,
         int y)
 {
     public Coordinates {
         if (x < 0 || y < 0)
-            throw new IllegalArgumentException("Negative values are not allowed");
+            throw new InvalidCoordinatesException("Negative values are not allowed");
     }
 
     public static Coordinates create(int x, int y) {

@@ -1,5 +1,7 @@
 package com.volkswagen.digital.hub.domain;
 
+import com.volkswagen.digital.hub.domain.exception.RobotCollisionException;
+import com.volkswagen.digital.hub.domain.exception.WorkSpaceLimitException;
 import com.volkswagen.digital.hub.domain.valueObject.Coordinates;
 
 import java.util.HashSet;
@@ -22,13 +24,13 @@ public class WorkSpace {
     private void validateMoveWithBoundaries(Coordinates coordinates) {
         if (coordinates.x() > this.coordinates.x() ||
                 coordinates.y() > this.coordinates.y()) {
-            throw new IllegalArgumentException("Hazard: Robot fuera de los límites del WorkSpace");
+            throw new WorkSpaceLimitException("Move exceeds WorkSpace limits");
         }
     }
 
     private void validateMoveWithOtherRobots(Coordinates coordinates) {
         if (parkedRobots.contains(coordinates)) {
-            throw new IllegalStateException("Hazard: La posición ya está ocupada por otro robot");
+            throw new RobotCollisionException("Position unavailable due to existing robot");
         }
     }
 

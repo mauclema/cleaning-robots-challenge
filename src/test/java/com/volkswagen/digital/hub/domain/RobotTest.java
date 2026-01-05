@@ -1,5 +1,6 @@
 package com.volkswagen.digital.hub.domain;
 
+import com.volkswagen.digital.hub.domain.exception.WorkSpaceLimitException;
 import com.volkswagen.digital.hub.domain.valueObject.Coordinates;
 import org.junit.jupiter.api.Test;
 
@@ -61,13 +62,12 @@ class RobotTest {
         // GIVEN
         Coordinates initialCoordinates = new Coordinates(1, 1);
         Robot robot = new Robot(new NavigatorFacingNorth(initialCoordinates));
-        // Configuramos un WorkSpace que forzará una invalidación por límites
         WorkSpace restrictedWorkSpace = new WorkSpace(new Coordinates(1, 1));
 
         // WHEN & THEN
         assertAll(
                 () -> assertThrows(
-                        IllegalArgumentException.class,
+                        WorkSpaceLimitException.class,
                         () -> robot.runInstruction(Instruction.MOVE, restrictedWorkSpace)),
                 () -> assertEquals(initialCoordinates, robot.pose().coordinates())
         );

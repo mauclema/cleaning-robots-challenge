@@ -1,5 +1,6 @@
 package com.volkswagen.digital.hub.domain.valueObject;
 
+import com.volkswagen.digital.hub.domain.exception.InvalidCoordinatesException;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -13,7 +14,7 @@ class CoordinatesTest {
 
         // WHEN & THEN
         assertThrows(
-                IllegalArgumentException.class,
+                InvalidCoordinatesException.class,
                 () -> new Coordinates(x, y)
         );
 
@@ -27,7 +28,7 @@ class CoordinatesTest {
 
         // WHEN & THEN
         assertThrows(
-                IllegalArgumentException.class,
+                InvalidCoordinatesException.class,
                 () -> new Coordinates(x, y)
         );
 
